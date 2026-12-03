@@ -1,5 +1,5 @@
-const CACHE_NAME = 'travel-office-pro-v14';
-const APP_SHELL = ['./','./index.html','./manifest.json','./assets/icon.svg'];
+const CACHE_NAME = 'travel-office-pro-v15';
+const APP_SHELL = ['./','./index.html','./manifest.json','./assets/geo-192.png','./assets/geo-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
 });
