@@ -166,15 +166,24 @@
         .note-date{font-size:11px;color:var(--text-muted);margin-top:12px;text-align:left;}
         .note-del{position:absolute;top:12px;left:12px;background:none;border:none;color:var(--danger);cursor:pointer;}
 
-        /* اصلاح خروجی چاپ (PDF) */
-        @media print {
-            body * { visibility: hidden; }
-            svg { display: none !important; }
-            #clients-list, #clients-list * { visibility: visible; }
-            #clients-list { position: absolute; left: 0; top: 0; width: 100%; background: #fff; color: #000; padding: 20px; }
-            .client-card { border: 1px solid #ccc; margin-bottom: 15px; box-shadow: none; page-break-inside: avoid; }
-            .client-name, .client-info span, .fin-item .val { color: #000 !important; }
-            .financial-grid { background: #f0f0f0; border: 1px solid #ddd; }
+        /* گزارش چاپی استاندارد؛ صفحه افقی A4 */
+        #print-report{display:none}
+        @page{size:A4 landscape;margin:10mm}
+        @media print{
+            html,body{width:100%!important;min-height:0!important;background:#fff!important;color:#111!important;overflow:visible!important}
+            body{display:block!important;padding:0!important;margin:0!important}
+            body>*:not(#print-report){display:none!important}
+            #print-report{display:block!important;direction:rtl!important;visibility:visible!important;width:100%!important;color:#111!important;background:#fff!important;font-family:Tahoma,Arial,sans-serif!important}
+            #print-report *{visibility:visible!important;box-shadow:none!important;text-shadow:none!important}
+            #print-report h1{font-size:17pt;text-align:center;margin:0 0 4mm;color:#123c32}
+            #print-report .print-meta{font-size:9pt;text-align:center;margin-bottom:5mm;color:#444}
+            #print-report table{width:100%;border-collapse:collapse;table-layout:auto;direction:rtl;font-size:8.5pt}
+            #print-report thead{display:table-header-group}
+            #print-report tfoot{display:table-footer-group}
+            #print-report th{background:#1d5949!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-weight:bold}
+            #print-report th,#print-report td{border:1px solid #9aa9a1;padding:5px 6px;text-align:right;vertical-align:middle;overflow-wrap:anywhere}
+            #print-report tbody tr:nth-child(even){background:#f1f5f2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+            #print-report tr{break-inside:avoid;page-break-inside:avoid}
         }
     
         /* Travel Office Pro enhancements */
@@ -189,6 +198,38 @@
         .record-meta{font-size:11px;color:var(--text-muted);line-height:1.9;overflow-wrap:anywhere}
         .status-pill{display:inline-block;border-radius:20px;padding:3px 9px;background:rgba(16,185,129,.12);color:var(--success);font-size:10px}
         .section-help{font-size:11px;color:var(--text-muted);line-height:1.9;margin:0 0 12px}
+
+
+/* Backup and document center */
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.feature-tile{border:1px solid var(--border);background:var(--bg-card);border-radius:14px;padding:15px;text-align:right;color:var(--text-main);font-family:inherit;cursor:pointer;min-height:92px}
+.feature-tile strong{display:block;margin-top:8px;font-size:13px}
+.feature-tile small{display:block;color:var(--text-muted);font-size:10px;margin-top:4px}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.doc-slot{background:var(--bg-card);border:1px solid var(--border);border-radius:13px;padding:10px;min-width:0}
+.doc-slot input[type=text],.doc-slot textarea{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:9px;padding:9px;color:var(--text-main);font:inherit;font-size:12px;margin:5px 0}
+.doc-slot textarea{min-height:54px;resize:vertical}
+.doc-add{width:100%;min-height:112px;border:1.5px dashed var(--primary);border-radius:10px;background:rgba(16,185,129,.05);color:var(--primary-light);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font:inherit;cursor:pointer;overflow:hidden}
+.doc-add .plus{font-size:34px;line-height:1;font-weight:300}
+.doc-add img{width:100%;height:112px;object-fit:contain;background:#111}
+.doc-actions{display:flex;gap:6px;margin-top:7px}.doc-actions button{flex:1;padding:7px 4px;font-size:10px}
+.backup-status{padding:12px;border-radius:11px;background:var(--bg-input);font-size:12px;line-height:1.9;color:var(--text-muted)}
+.doc-progress{font-size:12px;color:var(--text-muted);margin:10px 0}
+@media(max-width:360px){.doc-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ body.print-docs{padding:0!important;background:#fff!important}
+ body.print-docs>*:not(#document-print){display:none!important}
+ #document-print{display:block!important;color:#111!important;background:#fff!important;font-family:Tahoma,Arial,sans-serif!important;direction:rtl!important}
+ #document-print .doc-print-page{page-break-after:always;break-after:page;min-height:260mm}
+ #document-print .doc-print-page:last-child{page-break-after:auto;break-after:auto}
+ #document-print h1{text-align:center;font-size:18pt;color:#123c32;margin:0 0 5mm}
+ #document-print .doc-print-meta{text-align:center;font-size:10pt;margin-bottom:7mm}
+ #document-print .doc-print-item{border:1px solid #999;padding:5mm;margin:0 0 6mm;break-inside:avoid;page-break-inside:avoid}
+ #document-print .doc-print-item h2{font-size:12pt;margin:0 0 3mm;color:#123c32}
+ #document-print .doc-print-item p{font-size:9pt;margin:0 0 3mm;white-space:pre-wrap}
+ #document-print .doc-print-item img{display:block;max-width:100%;max-height:105mm;object-fit:contain;margin:auto}
+}
 
 </style>
 </head>
@@ -312,6 +353,10 @@
                 <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 دریافت خروجی (اکسل / PDF)
             </button>
+            <div class="feature-grid">
+                <button class="feature-tile" onclick="switchPage('documents',this)"><span style="font-size:25px;color:var(--primary-light)">＋</span><strong>اسکن و تشکیل پرونده مدارک</strong><small>۸ جای عکس، توضیحات و PDF یک‌جا</small></button>
+                <button class="feature-tile" onclick="switchPage('backup',this)"><span style="font-size:25px;color:var(--primary-light)">↻</span><strong>پشتیبان‌گیری و بازیابی</strong><small>نسخه پشتیبان رمزگذاری‌شده</small></button>
+            </div>
         </div>
 
         <div class="page" id="page-clients">
@@ -485,6 +530,36 @@
             </div>
             <div class="widget"><div class="widget-title">تعهدات ثبت‌شده</div><div id="obligations-list"></div></div>
             <div class="widget"><div class="widget-title">تاریخچه فعالیت‌ها</div><p class="section-help">رویدادهایی که این نسخه ثبت می‌کند در حساب فعلی شما نگهداری می‌شوند.</p><div id="audit-list"></div></div>
+        </div>
+
+
+        <div class="page" id="page-documents">
+            <div class="widget">
+                <div class="widget-title">اسکن و تشکیل پرونده مدارک</div>
+                <p class="section-help">شناسه مشتری را وارد کنید. عکس‌ها به پرونده همان مشتری وصل می‌شوند. تصویرها پیش از ذخیره‌سازی کوچک‌سازی می‌شوند.</p>
+                <div class="new-form">
+                    <select id="doc-client-id"><option value="">انتخاب مشتری از فهرست</option></select>
+                    <button class="btn-outline" onclick="loadDocumentSet()">بارگذاری مدارک مشتری</button>
+                </div>
+                <div class="doc-progress" id="doc-progress">۰ از ۸ مدرک ثبت شده</div>
+                <div class="doc-grid" id="doc-grid"></div>
+                <button class="btn-primary" style="margin-top:14px" onclick="exportDocumentsPDF()">ساخت PDF از مدارک موجود</button>
+            </div>
+        </div>
+
+        <div class="page" id="page-backup">
+            <div class="widget">
+                <div class="widget-title">پشتیبان‌گیری و بازیابی اطلاعات</div>
+                <p class="section-help">نسخه پشتیبان شامل اطلاعات حساب فعلی در Firebase است. برای حفاظت از اطلاعات مشتریان، فایل پشتیبان با رمز عبوری که خودتان تعیین می‌کنید رمزگذاری می‌شود.</p>
+                <div class="backup-status" id="backup-status">آخرین پشتیبان‌گیری این دستگاه: هنوز ثبت نشده است.</div>
+                <button class="btn-primary" style="margin-top:12px" onclick="createEncryptedBackup()">تهیه و دانلود نسخه پشتیبان</button>
+                <div class="input-group" style="margin-top:16px">
+                    <label>انتخاب فایل پشتیبان برای بازیابی</label>
+                    <input type="file" id="backup-file" accept=".topbackup,.json,application/json">
+                </div>
+                <button class="btn-outline" onclick="restoreEncryptedBackup()">بررسی و بازیابی نسخه پشتیبان</button>
+                <p class="section-help" style="margin-top:12px">هشدار: بازیابی، اطلاعات فعلی همان حساب را با اطلاعات داخل نسخه پشتیبان جایگزین می‌کند. پیش از بازیابی، از اطلاعات فعلی نیز نسخه پشتیبان بگیرید. فایل و رمز پشتیبان را در دو جای امن جداگانه نگهداری کنید.</p>
+            </div>
         </div>
 
     <nav class="bottom-nav">
@@ -671,6 +746,8 @@
         </div>
     </div>
 
+    <div id="print-report" aria-hidden="true"></div>
+    <div id="document-print" style="display:none"></div>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
@@ -721,6 +798,7 @@
         function switchPage(page, btn) {
             document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
             const targetPage = document.getElementById('page-'+page); if(!targetPage) return; targetPage.classList.add('active');
+            if(page==='backup') showBackupLast();
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             if(btn) btn.classList.add('active');
         }
@@ -895,10 +973,16 @@
                 agencyRef = db.ref('agency_data/' + user.uid);
                 loansRef = db.ref('loans_data/' + user.uid);
                 notesRef = db.ref('notes_data/' + user.uid);
-                
+                casesRef = agencyRef.child('cases');
+                transactionsRef = agencyRef.child('transactions');
+                tasksRef = agencyRef.child('tasks');
+                obligationsRef = agencyRef.child('obligations');
+                auditRef = db.ref('audit_logs/' + user.uid);
                 loadClients();
                 loadLoans();
                 loadNotes();
+                loadNewModules();
+                renderDocumentSlots();
             } else {
                 document.getElementById('login-screen').classList.add('active');
             }
@@ -959,6 +1043,7 @@
                 allClients = snapshot.val() || {};
                 renderClients();
                 updateDashboard();
+                renderDocumentClientOptions();
             });
         }
 
@@ -1194,104 +1279,100 @@
             document.getElementById('confirm-export-modal').classList.add('active');
         }
 
-        // تابع تولید فایل اکسل با استاندارد XML Spreadsheet 2003
-        function executeExportExcel() {
-            // خروجی رسمی و راست‌چین مطابق نمونه ثبت‌نام تحصیلی
+        // خروجی Excel استاندارد XLSX با SheetJS؛ در صورت نبود اینترنت پیام روشن داده می‌شود.
+        function loadXlsxLibrary() {
+            if (window.XLSX) return Promise.resolve(window.XLSX);
+            if (window.__xlsxLoading) return window.__xlsxLoading;
+            window.__xlsxLoading = new Promise((resolve, reject) => {
+                const urls = [
+                    'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js',
+                    'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'
+                ];
+                let index = 0;
+                const next = () => {
+                    if (window.XLSX) return resolve(window.XLSX);
+                    if (index >= urls.length) return reject(new Error('کتابخانه ساخت فایل اکسل بارگذاری نشد. اینترنت را وصل کنید و دوباره تلاش کنید.'));
+                    const script = document.createElement('script');
+                    script.src = urls[index++];
+                    script.onload = () => window.XLSX ? resolve(window.XLSX) : next();
+                    script.onerror = next;
+                    document.head.appendChild(script);
+                };
+                next();
+            });
+            return window.__xlsxLoading;
+        }
+
+        function getExportRows() {
             const showFinance = document.getElementById('ex-finance')?.checked ?? false;
             const showNotes = document.getElementById('ex-notes')?.checked ?? false;
-            const showContact = true;
-            const showCountry = true;
-            const showDate = true;
             const showGpa = document.getElementById('ex-school')?.checked ?? true;
-
-            const escXml = (value) => esc(value == null ? '' : String(value));
-            const textCell = (value, style='Cell') => `<Cell ss:StyleID="${style}"><Data ss:Type="String">${escXml(value)}</Data></Cell>`;
-            const numberCell = (value, style='Cell') => {
-                const n = Number(value);
-                return `<Cell ss:StyleID="${style}"><Data ss:Type="Number">${Number.isFinite(n) ? n : 0}</Data></Cell>`;
-            };
-            const clients = Object.values(allClients || {}).filter(c => c && !c.archived);
-            const sorted = clients.sort((a,b) => String(a.firstName || '').localeCompare(String(b.firstName || ''), 'fa'));
-            const headers = ['شماره','نام و تخلص','نام پدر','نام دانشگاه','رشته','مقطع','هدف','کد اپ','وضعیت'];
-            if (showContact) headers.push('شماره تماس');
-            if (showCountry) headers.push('کشور');
-            if (showDate) headers.push('تاریخ درخواست');
+            const headers = ['شماره','نام و تخلص','نام پدر','نام دانشگاه','رشته','مقطع','هدف','کد اپ','وضعیت','شماره تماس','کشور','تاریخ درخواست'];
             if (showGpa) headers.push('معدل');
             if (showFinance) headers.push('مجموع هزینه (AFN)','پرداخت‌شده (AFN)','باقی‌مانده (AFN)');
             if (showNotes) headers.push('یادداشت');
-
-            const widths = [42,150,125,170,150,95,135,95,190];
-            if (showContact) widths.push(115);
-            if (showCountry) widths.push(100);
-            if (showDate) widths.push(100);
-            if (showGpa) widths.push(75);
-            if (showFinance) widths.push(115,115,115);
-            if (showNotes) widths.push(220);
-
-            let xml = `<?xml version="1.0" encoding="UTF-8"?>
-<?mso-application progid="Excel.Sheet"?>
-<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
- xmlns:o="urn:schemas-microsoft-com:office:office"
- xmlns:x="urn:schemas-microsoft-com:office:excel"
- xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
- <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office"><Title>گزارش ثبت‌نام و پرونده‌های تحصیلی</Title><Author>Travel Office Pro</Author></DocumentProperties>
- <Styles>
-  <Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Horizontal="Right" ss:Vertical="Center" ss:ReadingOrder="RightToLeft"/><Font ss:FontName="Tahoma" ss:Size="10"/><Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/></Style>
-  <Style ss:ID="Title"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" ss:Size="16" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#123C32" ss:Pattern="Solid"/></Style>
-  <Style ss:ID="SubTitle"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" ss:Size="10" ss:Color="#52645E"/><Interior ss:Color="#F2F6F3" ss:Pattern="Solid"/></Style>
-  <Style ss:ID="Header"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Font ss:FontName="Tahoma" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#1D5949" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#B88A3B"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D5DED9"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D5DED9"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D5DED9"/></Borders></Style>
-  <Style ss:ID="Cell"><Alignment ss:Horizontal="Right" ss:Vertical="Center" ss:WrapText="1"/><Font ss:FontName="Tahoma" ss:Size="10"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9E1DD"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9E1DD"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9E1DD"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9E1DD"/></Borders></Style>
-  <Style ss:ID="Alt"><Alignment ss:Horizontal="Right" ss:Vertical="Center" ss:WrapText="1"/><Font ss:FontName="Tahoma" ss:Size="10"/><Interior ss:Color="#F5F8F6" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9E1DD"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9E1DD"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9E1DD"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9E1DD"/></Borders></Style>
-  <Style ss:ID="Center"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="Tahoma" ss:Size="10"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9E1DD"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9E1DD"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9E1DD"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D9E1DD"/></Borders></Style>
- </Styles>
- <Worksheet ss:Name="فهرست محصلین">
-  <Table ss:ExpandedColumnCount="${headers.length}" ss:ExpandedRowCount="${sorted.length+3}" x:FullColumns="1" x:FullRows="1">`;
-            widths.forEach(w => { xml += `<Column ss:Width="${w}"/>`; });
-            xml += `<Row ss:Height="34"><Cell ss:MergeAcross="${headers.length-1}" ss:StyleID="Title"><Data ss:Type="String">فهرست مشتریان و پرونده‌های تحصیلی</Data></Cell></Row>`;
-            xml += `<Row ss:Height="23"><Cell ss:MergeAcross="${headers.length-1}" ss:StyleID="SubTitle"><Data ss:Type="String">گزارش تهیه‌شده توسط Travel Office Pro | تاریخ تهیه: ${escXml(new Date().toLocaleDateString('fa-IR'))} | تعداد پرونده‌ها: ${sorted.length}</Data></Cell></Row>`;
-            xml += `<Row ss:Height="32">` + headers.map(h => textCell(h,'Header')).join('') + `</Row>`;
-
-            sorted.forEach((c,index) => {
-                const fullName = [c.firstName,c.lastName].filter(Boolean).join(' ');
-                const row = [
-                    {v:index+1,n:true}, {v:fullName}, {v:c.fatherName || ''},
-                    {v:c.university || c.school || ''}, {v:c.field || ''}, {v:c.degree || ''},
-                    {v:c.goal || ''}, {v:c.applicationCode || c.appCode || c.bookCode || ''},
-                    {v:c.status || ''}
-                ];
-                if (showContact) row.push({v:c.phone || ''});
-                if (showCountry) row.push({v:c.country || ''});
-                if (showDate) row.push({v:c.reqDate || c.createdAt || ''});
-                if (showGpa) row.push({v:c.gpa || ''});
-                if (showFinance) {
-                    const total=Number(c.totalFee)||0, paid=Number(c.paidFee)||0;
-                    row.push({v:total,n:true},{v:paid,n:true},{v:Math.max(0,total-paid),n:true});
-                }
-                if (showNotes) row.push({v:c.notes || ''});
-                xml += `<Row ss:Height="25">` + row.map(item => item.n ? numberCell(item.v,index%2?'Alt':'Cell') : textCell(item.v,index%2?'Alt':'Cell')).join('') + `</Row>`;
+            const clients = Object.values(allClients || {}).filter(c => c && !c.archived);
+            clients.sort((a,b) => String(a.firstName || '').localeCompare(String(b.firstName || ''), 'fa'));
+            const rows = clients.map((c,index) => {
+                const total = Number(c.totalFee)||0, paid = Number(c.paidFee)||0;
+                const row = [index+1,[c.firstName,c.lastName].filter(Boolean).join(' '),c.fatherName||'',c.university||c.school||'',c.field||'',c.degree||'',c.goal||'',c.applicationCode||c.appCode||c.bookCode||'',c.status||'',c.phone||'',c.country||'',c.reqDate||c.createdAt||''];
+                if(showGpa) row.push(c.gpa||'');
+                if(showFinance) row.push(total,paid,Math.max(0,total-paid));
+                if(showNotes) row.push(c.notes||'');
+                return row;
             });
-            xml += `</Table>
-  <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><DisplayRightToLeft/><FreezePanes/><FrozenNoSplit/><SplitHorizontal>3</SplitHorizontal><TopRowBottomPane>3</TopRowBottomPane><ActivePane>2</ActivePane><ProtectObjects>False</ProtectObjects><ProtectScenarios>False</ProtectScenarios></WorksheetOptions>
-  <AutoFilter x:Range="R3C1:R${sorted.length+3}C${headers.length}" xmlns="urn:schemas-microsoft-com:office:excel"/>
- </Worksheet></Workbook>`;
+            return {headers,rows,count:clients.length};
+        }
 
-            const blob = new Blob(['\ufeff', xml], {type:'application/vnd.ms-excel;charset=utf-8'});
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            const dateStr = new Date().toISOString().slice(0,10);
-            link.download = `Travel_Office_Pro_Student_List_${dateStr}.xls`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        async function executeExportExcel() {
+            try {
+                const XLSX = await loadXlsxLibrary();
+                const {headers,rows,count} = getExportRows();
+                const date = new Date().toLocaleDateString('fa-AF');
+                const aoa = [
+                    ['فهرست مشتریان و پرونده‌های تحصیلی'],
+                    [`گزارش Travel Office Pro | تاریخ تهیه: ${date} | تعداد پرونده‌ها: ${count}`],
+                    headers,
+                    ...rows
+                ];
+                const ws = XLSX.utils.aoa_to_sheet(aoa);
+                ws['!cols'] = headers.map((h,i)=>({wch:[8,23,19,25,23,14,18,15,28,18,15,17,12,18,18,18,30][i]||18}));
+                ws['!merges'] = [{s:{r:0,c:0},e:{r:0,c:headers.length-1}},{s:{r:1,c:0},e:{r:1,c:headers.length-1}}];
+                ws['!autofilter'] = {ref:XLSX.utils.encode_range({s:{r:2,c:0},e:{r:Math.max(2,rows.length+2),c:headers.length-1}})};
+                ws['!freeze'] = {xSplit:0,ySplit:3,topLeftCell:'A4',activePane:'bottomRight',state:'frozen'};
+                // استایل در نسخه xlsx-js-style؛ در SheetJS استاندارد نیز فایل سالم ساخته می‌شود.
+                for(let c=0;c<headers.length;c++){
+                    const titleCell=XLSX.utils.encode_cell({r:0,c}), subCell=XLSX.utils.encode_cell({r:1,c}), headCell=XLSX.utils.encode_cell({r:2,c});
+                    if(ws[titleCell]) ws[titleCell].s={font:{name:'Tahoma',sz:16,bold:true,color:{rgb:'FFFFFF'}},fill:{fgColor:{rgb:'123C32'}},alignment:{horizontal:'center',vertical:'center'}};
+                    if(ws[subCell]) ws[subCell].s={font:{name:'Tahoma',sz:10,color:{rgb:'52645E'}},fill:{fgColor:{rgb:'F2F6F3'}},alignment:{horizontal:'center'}};
+                    if(ws[headCell]) ws[headCell].s={font:{name:'Tahoma',sz:10,bold:true,color:{rgb:'FFFFFF'}},fill:{fgColor:{rgb:'1D5949'}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border:{bottom:{style:'thin',color:{rgb:'B88A3B'}}}};
+                }
+                for(let r=3;r<rows.length+3;r++) for(let c=0;c<headers.length;c++){
+                    const cell=ws[XLSX.utils.encode_cell({r,c})]; if(cell) cell.s={font:{name:'Tahoma',sz:10},alignment:{horizontal:'right',vertical:'center',wrapText:true},fill:r%2?{fgColor:{rgb:'F5F8F6'}}:{fgColor:{rgb:'FFFFFF'}}};
+                }
+                ws['!rows']=[{hpt:30},{hpt:22},{hpt:28},...rows.map(()=>({hpt:23}))];
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb,ws,'فهرست محصلین');
+                wb.Workbook = wb.Workbook || {}; wb.Workbook.Views=[{RTL:true}];
+                const fileName=`Travel_Office_Pro_Student_List_${new Date().toISOString().slice(0,10)}.xlsx`;
+                XLSX.writeFile(wb,fileName,{bookType:'xlsx',compression:true});
+                showAlert('موفق','فایل استاندارد Excel با فرمت XLSX ساخته شد.');
+            } catch(err) {
+                console.error(err);
+                showAlert('خطا در ساخت اکسل',err.message || 'ساخت فایل اکسل ناموفق بود. اتصال اینترنت را بررسی کنید.');
+            }
         }
 
         function executeExportPDF() {
-            switchPage('clients', document.querySelector('.nav-item:nth-child(2)'));
-            setTimeout(() => {
-                window.print();
-            }, 300);
+            const {headers,rows,count} = getExportRows();
+            const report = document.getElementById('print-report');
+            const escHtml = value => String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+            const date = new Date().toLocaleDateString('fa-AF');
+            report.innerHTML = `<h1>فهرست مشتریان و پرونده‌های تحصیلی</h1><div class="print-meta">گزارش Travel Office Pro | تاریخ تهیه: ${escHtml(date)} | تعداد پرونده‌ها: ${count}</div><table><thead><tr>${headers.map(h=>`<th>${escHtml(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${escHtml(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+            const oldTitle=document.title; document.title='Travel_Office_Pro_Student_List';
+            const restore=()=>{document.title=oldTitle;window.removeEventListener('afterprint',restore);};
+            window.addEventListener('afterprint',restore);
+            setTimeout(()=>window.print(),350);
         }
 
         function loadNotes() {
@@ -1495,6 +1576,104 @@
             const el=document.getElementById('audit-list');if(!el)return;
             const rows=Object.entries(allAudit).sort((a,b)=>(b[1].timestamp||0)-(a[1].timestamp||0)).slice(0,100);
             el.innerHTML=rows.length?rows.map(([id,a])=>recordCard(a.action,[`کاربر: ${a.actorEmail||a.actorUid||'-'}`,`زمان: ${localDate(a.timestamp)}`,`جزئیات: ${JSON.stringify(a.details||{})}`])).join(''):'<p class="section-help">هنوز رویدادی ثبت نشده است.</p>';
+        }
+
+
+        // ================= Backup / Restore (encrypted AES-GCM) =================
+        function backupDownload(blob, filename){
+            const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500);
+        }
+        function bytesToB64(bytes){let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
+        function b64ToBytes(value){const bin=atob(value);return Uint8Array.from(bin,c=>c.charCodeAt(0));}
+        async function backupKey(pass,salt){
+            const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+            return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:180000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+        }
+        async function createEncryptedBackup(){
+            const user=auth.currentUser;if(!user)return showAlert('ورود لازم است','ابتدا وارد حساب شوید.');
+            if(!window.crypto||!crypto.subtle)return showAlert('مرورگر پشتیبانی نمی‌کند','برای پشتیبان رمزگذاری‌شده، برنامه را با HTTPS یا APK باز کنید.');
+            const pass=prompt('برای فایل پشتیبان یک رمز قوی تعیین کنید (حداقل ۸ حرف):');if(!pass)return;
+            if(pass.length<8)return showAlert('رمز ضعیف','رمز باید حداقل ۸ حرف داشته باشد.');
+            try{
+                const paths=['agency_data/'+user.uid,'loans_data/'+user.uid,'notes_data/'+user.uid,'audit_logs/'+user.uid];
+                const snaps=await Promise.all(paths.map(p=>db.ref(p).once('value')));
+                const payload={format:'TravelOfficeProBackup',version:1,uid:user.uid,createdAt:Date.now(),data:{agency:snaps[0].val()||{},loans:snaps[1].val()||{},notes:snaps[2].val()||{},audit:snaps[3].val()||{}}};
+                const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+                const key=await backupKey(pass,salt);
+                const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(payload)));
+                const file={format:'TOP-ENCRYPTED-BACKUP',version:1,salt:bytesToB64(salt),iv:bytesToB64(iv),ciphertext:bytesToB64(new Uint8Array(encrypted))};
+                const blob=new Blob([JSON.stringify(file)],{type:'application/json'});
+                backupDownload(blob,'Travel_Office_Pro_Backup_'+new Date().toISOString().slice(0,10)+'.topbackup');
+                const label='آخرین پشتیبان‌گیری: '+new Date().toLocaleString('fa-AF')+' | حجم: '+(blob.size/1024).toFixed(1)+' KB';
+                document.getElementById('backup-status').innerText=label;
+                localStorage.setItem('top_last_backup_'+user.uid,JSON.stringify({time:Date.now(),size:blob.size}));
+                auditEvent('تهیه نسخه پشتیبان',{size:blob.size});showAlert('موفق','نسخه پشتیبان رمزگذاری‌شده دانلود شد. رمز آن را فراموش نکنید.');
+            }catch(e){console.error(e);showAlert('خطا','تهیه نسخه پشتیبان انجام نشد: '+e.message);}
+        }
+        async function restoreEncryptedBackup(){
+            const user=auth.currentUser;if(!user)return showAlert('ورود لازم است','ابتدا وارد حساب شوید.');
+            const input=document.getElementById('backup-file');if(!input.files||!input.files[0])return showAlert('فایل انتخاب نشده','ابتدا فایل پشتیبان را انتخاب کنید.');
+            if(!confirm('هشدار: اطلاعات فعلی این حساب با نسخه پشتیبان جایگزین می‌شود. آیا ادامه می‌دهید؟'))return;
+            const pass=prompt('رمز فایل پشتیبان را وارد کنید:');if(!pass)return;
+            try{
+                const file=JSON.parse(await input.files[0].text());if(file.format!=='TOP-ENCRYPTED-BACKUP'||file.version!==1)throw new Error('ساختار فایل پشتیبان معتبر نیست.');
+                const key=await backupKey(pass,b64ToBytes(file.salt));
+                const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBytes(file.iv)},key,b64ToBytes(file.ciphertext));
+                const payload=JSON.parse(new TextDecoder().decode(plain));
+                if(payload.format!=='TravelOfficeProBackup'||payload.uid!==user.uid)throw new Error('این نسخه پشتیبان متعلق به حساب فعلی نیست.');
+                if(!payload.data||!payload.data.agency)throw new Error('اطلاعات داخل فایل ناقص است.');
+                await Promise.all([
+                    db.ref('agency_data/'+user.uid).set(payload.data.agency),
+                    db.ref('loans_data/'+user.uid).set(payload.data.loans||{}),
+                    db.ref('notes_data/'+user.uid).set(payload.data.notes||{})
+                ]);
+                // Audit log is append-only under the existing Firebase rules; restore old events with fresh keys.
+                const oldAudit=Object.values(payload.data.audit||{});
+                await Promise.all(oldAudit.map(entry=>auditRef.push(entry)));
+                auditEvent('بازیابی نسخه پشتیبان',{backupCreatedAt:payload.createdAt,restoredAuditEvents:oldAudit.length});
+                showAlert('بازیابی موفق','اطلاعات نسخه پشتیبان بازیابی شد. برنامه را یک‌بار دوباره باز کنید.');
+            }catch(e){console.error(e);showAlert('بازیابی ناموفق','رمز اشتباه است، فایل آسیب دیده یا دسترسی کافی وجود ندارد. '+e.message);}
+        }
+        function showBackupLast(){const u=auth.currentUser;if(!u)return;const raw=localStorage.getItem('top_last_backup_'+u.uid);if(raw){try{const d=JSON.parse(raw);document.getElementById('backup-status').innerText='آخرین پشتیبان‌گیری این دستگاه: '+new Date(d.time).toLocaleString('fa-AF')+' | حجم: '+(d.size/1024).toFixed(1)+' KB';}catch(e){}}}
+
+        // ================= Customer document scanner (8 slots) =================
+        const DOC_DEFAULTS=[
+            ['passport','پاسپورت','صفحه مشخصات و عکس پاسپورت'],
+            ['tazkira_front','تذکره روی','روی تذکره'],
+            ['tazkira_back','تذکره پشت','پشت تذکره'],
+            ['transcript','ترانسکریپت','نمرات و ریزنمرات تحصیلی'],
+            ['diploma','دیپلوم / شهادت‌نامه','مدرک فراغت'],
+            ['photo','عکس شخصی','عکس پرسنلی مشتری'],
+            ['passport_extra','صفحه اضافی پاسپورت','صفحات موردنیاز دیگر'],
+            ['other','سایر مدارک','مدرک تکمیلی']
+        ];
+        let currentDocs={};
+        function renderDocumentSlots(){
+            const grid=document.getElementById('doc-grid');if(!grid)return;
+            grid.innerHTML=DOC_DEFAULTS.map(([key,title,desc],i)=>{
+                const d=currentDocs[key]||{};const preview=d.data?`<img src="${d.data}" alt="${esc(d.title||title)}">`:`<span class="plus">＋</span><span>افزودن عکس</span>`;
+                return `<div class="doc-slot"><input type="text" id="doc-title-${key}" value="${esc(d.title||title)}" aria-label="عنوان مدرک ${i+1}"><textarea id="doc-desc-${key}" placeholder="توضیح مدرک">${esc(d.description||desc)}</textarea><button class="doc-add" type="button" onclick="document.getElementById('doc-file-${key}').click()">${preview}</button><input id="doc-file-${key}" type="file" accept="image/*" capture="environment" hidden onchange="handleDocumentImage('${key}',this)"><div class="doc-actions"><button class="btn-outline" onclick="document.getElementById('doc-file-${key}').click()">تعویض عکس</button><button class="btn-outline" onclick="saveDocumentMeta('${key}')">ذخیره توضیح</button><button class="btn-outline" onclick="removeDocumentImage('${key}')">حذف عکس</button></div></div>`;
+            }).join('');updateDocumentProgress();
+        }
+        function updateDocumentProgress(){const count=Object.values(currentDocs).filter(x=>x&&x.data).length;const el=document.getElementById('doc-progress');if(el)el.innerText=fmt(count)+' از ۸ مدرک ثبت شده';}
+        function renderDocumentClientOptions(){const select=document.getElementById('doc-client-id');if(!select)return;const previous=select.value;const rows=Object.entries(allClients).filter(([id,c])=>!c.archived).sort((a,b)=>String(a[1].firstName||'').localeCompare(String(b[1].firstName||''),'fa'));select.innerHTML='<option value="">انتخاب مشتری از فهرست</option>'+rows.map(([id,c])=>`<option value="${esc(id)}">${esc(((c.firstName||'')+' '+(c.lastName||'')).trim())} — ${esc(c.phone||id)}</option>`).join('');if(rows.some(([id])=>id===previous))select.value=previous;}
+        function getDocClientId(){const id=document.getElementById('doc-client-id').value;if(!id)return null;if(!allClients[id]){showAlert('مشتری پیدا نشد','مشتری را از فهرست انتخاب کنید.');return null;}return id;}
+        function compressImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error('خواندن عکس ناموفق بود.'));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('فایل تصویر معتبر نیست.'));img.onload=()=>{const max=1600,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',0.78));};img.src=reader.result;};reader.readAsDataURL(file);});}
+        async function handleDocumentImage(key,input){
+            const id=getDocClientId();if(!id){input.value='';return;}const file=input.files&&input.files[0];if(!file)return;
+            if(!file.type.startsWith('image/')){showAlert('فایل نامعتبر','لطفاً عکس انتخاب کنید.');return;}
+            try{const data=await compressImage(file);const title=document.getElementById('doc-title-'+key).value.trim()||'مدرک';const description=document.getElementById('doc-desc-'+key).value.trim();const record={title,description,data,updatedAt:Date.now(),updatedBy:auth.currentUser.uid};await agencyRef.child('documents/'+id+'/'+key).set(record);currentDocs[key]=record;renderDocumentSlots();auditEvent('افزودن یا تغییر مدرک',{clientId:id,document:key});showAlert('موفق','عکس مدرک ذخیره شد.');}catch(e){showAlert('خطا','ذخیره عکس انجام نشد: '+e.message);}finally{input.value='';}
+        }
+        async function loadDocumentSet(){const id=getDocClientId();if(!id)return;try{const snap=await agencyRef.child('documents/'+id).once('value');currentDocs=snap.val()||{};renderDocumentSlots();showAlert('مدارک بارگذاری شد','مدارک ثبت‌شده این مشتری نمایش داده شد.');}catch(e){showAlert('خطا','بارگذاری مدارک ناموفق بود: '+e.message);}}
+        async function saveDocumentMeta(key){const id=getDocClientId();if(!id)return;const title=document.getElementById('doc-title-'+key).value.trim()||'مدرک';const description=document.getElementById('doc-desc-'+key).value.trim();const old=currentDocs[key]||{};const record={...old,title,description,updatedAt:Date.now(),updatedBy:auth.currentUser.uid};try{await agencyRef.child('documents/'+id+'/'+key).update(record);currentDocs[key]=record;auditEvent('ویرایش توضیح مدرک',{clientId:id,document:key});showAlert('ذخیره شد','عنوان و توضیح مدرک ذخیره شد.');}catch(e){showAlert('خطا','ذخیره توضیح ناموفق بود: '+e.message);}}
+        async function removeDocumentImage(key){const id=getDocClientId();if(!id)return;if(!currentDocs[key])return;if(!confirm('عکس این مدرک حذف شود؟'))return;try{await agencyRef.child('documents/'+id+'/'+key).remove();delete currentDocs[key];renderDocumentSlots();auditEvent('حذف مدرک',{clientId:id,document:key});}catch(e){showAlert('خطا','حذف عکس انجام نشد: '+e.message);}}
+        function exportDocumentsPDF(){
+            const id=getDocClientId();if(!id)return;const docs=DOC_DEFAULTS.map(([key,title])=>({key,...(currentDocs[key]||{}),fallback:title})).filter(d=>d.data);
+            if(!docs.length)return showAlert('مدرکی موجود نیست','برای این مشتری هنوز عکسی ثبت نشده است.');
+            const client=allClients[id]||{};const name=((client.firstName||'')+' '+(client.lastName||'')).trim()||'مشتری';
+            const print=document.getElementById('document-print');let pages='';
+            for(let i=0;i<docs.length;i+=2){const group=docs.slice(i,i+2);pages+=`<section class="doc-print-page"><h1>پرونده اسناد مشتری</h1><div class="doc-print-meta">نام: ${esc(name)} | شناسه مشتری: ${esc(id)} | تاریخ: ${esc(new Date().toLocaleDateString('fa-AF'))}</div>${group.map(d=>`<div class="doc-print-item"><h2>${esc(d.title||d.fallback)}</h2><p>${esc(d.description||'')}</p><img src="${d.data}" alt="${esc(d.title||d.fallback)}"></div>`).join('')}</section>`;}
+            print.innerHTML=pages;document.body.classList.add('print-docs');const cleanup=()=>{document.body.classList.remove('print-docs');window.removeEventListener('afterprint',cleanup);};window.addEventListener('afterprint',cleanup);setTimeout(()=>window.print(),250);
         }
 
         window.onload = () => {
