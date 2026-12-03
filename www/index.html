@@ -196,6 +196,9 @@
         .record-card{background:var(--bg-card);border:1px solid var(--border);border-radius:13px;padding:13px;margin:10px 0}
         .record-card h3{font-size:14px;color:var(--primary-light);margin-bottom:7px}
         .record-meta{font-size:11px;color:var(--text-muted);line-height:1.9;overflow-wrap:anywhere}
+        .record-date{display:flex;align-items:center;justify-content:flex-start;gap:7px;width:100%;box-sizing:border-box;background:var(--bg-input);border:1px solid var(--border);border-radius:9px;margin:0 0 11px;padding:8px 10px;font-size:11px;color:var(--text-muted);direction:rtl;text-align:right;float:none;position:static;clear:both;line-height:1.6}.record-date span{display:block;flex:1;min-width:0;text-align:right;overflow-wrap:anywhere}
+        .record-date svg{width:14px;height:14px;flex:0 0 14px;stroke:currentColor;fill:none;stroke-width:1.8}
+        .doc-slot-date{display:flex;align-items:center;justify-content:flex-start;width:100%;box-sizing:border-box;background:var(--bg-input);border:1px solid var(--border);border-radius:9px;padding:7px 9px;margin:0 0 9px;font-size:10px;color:var(--text-muted);direction:rtl;text-align:right;float:none;position:static;clear:both;line-height:1.6}
         .status-pill{display:inline-block;border-radius:20px;padding:3px 9px;background:rgba(16,185,129,.12);color:var(--success);font-size:10px}
         .section-help{font-size:11px;color:var(--text-muted);line-height:1.9;margin:0 0 12px}
 
@@ -229,6 +232,36 @@
  #document-print .doc-print-item h2{font-size:12pt;margin:0 0 3mm;color:#123c32}
  #document-print .doc-print-item p{font-size:9pt;margin:0 0 3mm;white-space:pre-wrap}
  #document-print .doc-print-item img{display:block;max-width:100%;max-height:105mm;object-fit:contain;margin:auto}
+}
+
+
+/* GEO responsive layout correction v1.8 */
+.app-container{width:100%;max-width:560px;min-width:0;margin:0 auto;align-items:stretch;padding:15px;box-sizing:border-box}
+.header,.date-widget,.page{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.date-widget{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;direction:rtl}
+.date-item{min-width:0;justify-content:center;align-items:center;padding:4px 3px}
+.date-item .lbl,.date-item .val{max-width:100%;overflow-wrap:anywhere;line-height:1.8}
+.page{margin:0 auto;min-height:0}
+.page.active{display:block;width:100%}
+.page>.widget,.page>.client-card,.page>.search-box{width:100%;max-width:100%;min-width:0;margin-left:auto;margin-right:auto}
+.page .new-form{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;min-width:0;gap:10px}
+.page .new-form>*{width:100%;max-width:100%;min-width:0}
+#page-cases,#page-finance,#page-tasks,#page-documents{width:100%;max-width:100%;margin-left:auto;margin-right:auto}
+#page-cases .widget,#page-finance .widget,#page-tasks .widget,#page-documents .widget{width:100%;max-width:100%;min-width:0}
+#page-documents .doc-grid{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%}
+#page-documents .doc-slot{width:100%;min-width:0}
+.record-date,.doc-slot-date{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+@media(max-width:600px){
+ body{display:flex;justify-content:center;align-items:flex-start}
+ .app-container{width:100%;max-width:560px;padding:12px}
+ .date-widget{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));padding:10px 5px}
+ .date-item{border-left:1px solid var(--border)}
+ .date-item:last-child{border-left:none}
+ .date-item .lbl{font-size:10px}
+ .date-item .val{font-size:11px;white-space:normal}
+ .page,.page.active,.page>.widget{width:100%;max-width:100%}
+ .widget{padding:14px}
+ #page-documents .doc-grid{grid-template-columns:minmax(0,1fr)}
 }
 
 </style>
@@ -458,8 +491,6 @@
             </div>
             <div id="notes-list"></div>
         </div>
-    </div>
-
 
         <div class="page" id="page-cases">
             <div class="widget">
@@ -1109,6 +1140,7 @@
                             <button class="btn-icon btn-edit" onclick="editClient('${c.id}')"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
                             <button class="btn-icon btn-del" onclick="deleteClient('${c.id}')"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
                         </div>
+                        ${recordDateFooter(c.createdAt||c.timestamp)}
                     </div>
                 `;
             });
@@ -1489,7 +1521,11 @@
                 .catch(err => console.warn('Audit write failed', err));
         }
         function localDate(ts) {
-            try { return new Date(Number(ts)||Date.now()).toLocaleString('fa-AF'); } catch(e) { return ''; }
+            try { const n=Number(ts); return n>0 ? new Date(n).toLocaleString('fa-AF') : 'ثبت نشده'; } catch(e) { return 'ثبت نشده'; }
+        }
+        function recordDateFooter(ts, label='تاریخ و ساعت ثبت') {
+            if(!Number(ts)) return '';
+            return `<div class="record-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M12 13v3l2 1"/></svg><span>${esc(label)}: ${esc(localDate(ts))}</span></div>`;
         }
         function loadNewModules() {
             const pairs = [
@@ -1503,8 +1539,8 @@
                 if(ref) ref.on('value', snap => cb(snap.val()));
             });
         }
-        function recordCard(title, lines, status) {
-            return `<div class="record-card"><h3>${esc(title||'بدون عنوان')}</h3><div class="record-meta">${lines.map(x=>esc(x||'')).join('<br>')}</div>${status?`<div style="margin-top:8px"><span class="status-pill">${esc(status)}</span></div>`:''}</div>`;
+        function recordCard(title, lines, status, timestamp, dateLabel='تاریخ و ساعت ثبت') {
+            return `<div class="record-card">${recordDateFooter(timestamp,dateLabel)}<h3>${esc(title||'بدون عنوان')}</h3><div class="record-meta">${lines.map(x=>esc(x||'')).join('<br>')}</div>${status?`<div style="margin-top:8px"><span class="status-pill">${esc(status)}</span></div>`:''}</div>`;
         }
         function saveCase() {
             const clientId=document.getElementById('case-client-id').value.trim();
@@ -1519,7 +1555,7 @@
         function renderCases() {
             const el=document.getElementById('cases-list'); if(!el)return;
             const rows=Object.entries(allCases).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
-            el.innerHTML=rows.length?rows.map(([id,c])=>`<div class="record-card"><h3>${esc(c.clientName||c.clientId)}</h3><div class="record-meta">نوع: ${esc(c.type)}<br>کشور: ${esc(c.country||'-')}<br>مسئول: ${esc(c.assignee||'-')}<br>پیگیری: ${esc(c.followup||'-')}<br>توضیحات: ${esc(c.notes||'-')}<br>ثبت: ${esc(localDate(c.createdAt))}</div><div style="display:flex;gap:8px;align-items:center;margin-top:9px"><span class="status-pill">${esc(c.status)}</span><select aria-label="تغییر وضعیت پرونده" onchange="setCaseStatus('${id}',this.value)"><option value="">تغییر وضعیت</option><option value="documents">تکمیل مدارک</option><option value="processing">در حال اجرا</option><option value="waiting">منتظر پاسخ</option><option value="completed">تکمیل‌شده</option><option value="cancelled">لغوشده</option></select></div></div>`).join(''):'<p class="section-help">هنوز پرونده‌ای ثبت نشده است.</p>';
+            el.innerHTML=rows.length?rows.map(([id,c])=>`<div class="record-card">${recordDateFooter(c.createdAt)}<h3>${esc(c.clientName||c.clientId)}</h3><div class="record-meta">نوع: ${esc(c.type)}<br>کشور: ${esc(c.country||'-')}<br>مسئول: ${esc(c.assignee||'-')}<br>پیگیری: ${esc(c.followup||'-')}<br>توضیحات: ${esc(c.notes||'-')}</div><div style="display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap"><span class="status-pill">${esc(c.status)}</span><select aria-label="تغییر وضعیت پرونده" onchange="setCaseStatus('${id}',this.value)"><option value="">تغییر وضعیت</option><option value="documents">تکمیل مدارک</option><option value="processing">در حال اجرا</option><option value="waiting">منتظر پاسخ</option><option value="completed">تکمیل‌شده</option><option value="cancelled">لغوشده</option></select></div></div>`).join(''):'<p class="section-help">هنوز پرونده‌ای ثبت نشده است.</p>';
         }
         function setCaseStatus(id,status) {
             if(!status || !allCases[id]) return;
@@ -1544,7 +1580,7 @@
             const rows=Object.entries(allTransactions).sort((a,b)=>(b[1].timestamp||0)-(a[1].timestamp||0));
             let income=0,expense=0; rows.forEach(([id,t])=>{if(t.kind==='income')income+=Number(t.amount)||0;else expense+=Number(t.amount)||0;});
             document.getElementById('finance-summary').innerText=`مجموع دریافت ثبت‌شده: ${fmt(income)} AFN | مجموع پرداخت ثبت‌شده: ${fmt(expense)} AFN | تفاوت: ${fmt(income-expense)} AFN`;
-            el.innerHTML=rows.length?rows.map(([id,t])=>recordCard(t.category|| (t.source==='client_payment'?'پرداخت مشتری':'تراکنش'),[`نوع: ${t.kind==='income'?'دریافت':'پرداخت'}`,`مبلغ: ${fmt(t.amount)} ${t.currency||'AFN'}`,`طرف معامله: ${t.party||t.payer||'-'}`,`دریافت‌کننده/تحویل‌گیرنده: ${t.recipient||t.receivedBy||'-'}`,`مشتری: ${t.clientName||'-'}`,`تاریخ: ${localDate(t.timestamp)}`,`یادداشت: ${t.note||''}`],t.status||'ثبت‌شده')).join(''):'<p class="section-help">هنوز تراکنشی ثبت نشده است.</p>';
+            el.innerHTML=rows.length?rows.map(([id,t])=>recordCard(t.category|| (t.source==='client_payment'?'پرداخت مشتری':'تراکنش'),[`نوع: ${t.kind==='income'?'دریافت':'پرداخت'}`,`مبلغ: ${fmt(t.amount)} ${t.currency||'AFN'}`,`طرف معامله: ${t.party||t.payer||'-'}`,`دریافت‌کننده/تحویل‌گیرنده: ${t.recipient||t.receivedBy||'-'}`,`مشتری: ${t.clientName||'-'}`,`یادداشت: ${t.note||''}`],t.status||'ثبت‌شده',t.timestamp)).join(''):'<p class="section-help">هنوز تراکنشی ثبت نشده است.</p>';
         }
         function saveTask() {
             const title=document.getElementById('task-title').value.trim();
@@ -1558,7 +1594,7 @@
         function renderTasks() {
             const el=document.getElementById('tasks-list');if(!el)return;
             const rows=Object.entries(allTasks).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
-            el.innerHTML=rows.length?rows.map(([id,t])=>`<div class="record-card"><h3>${esc(t.title)}</h3><div class="record-meta">مسئول: ${esc(t.assignee||'-')}<br>سررسید: ${esc(t.dueDate||'-')}<br>اولویت: ${t.priority==='urgent'?'فوری':'عادی'}<br>توضیحات: ${esc(t.note||'')}</div><div style="display:flex;gap:8px;margin-top:10px"><span class="status-pill">${esc(t.status==='done'?'انجام‌شده':'در انتظار')}</span>${t.status==='done'?'':`<button class="btn-outline" onclick="setTaskStatus('${id}','done')">تکمیل شد</button>`}</div></div>`).join(''):'<p class="section-help">وظیفه‌ای ثبت نشده است.</p>';
+            el.innerHTML=rows.length?rows.map(([id,t])=>`<div class="record-card">${recordDateFooter(t.createdAt)}<h3>${esc(t.title)}</h3><div class="record-meta">مسئول: ${esc(t.assignee||'-')}<br>سررسید: ${esc(t.dueDate||'-')}<br>اولویت: ${t.priority==='urgent'?'فوری':'عادی'}<br>توضیحات: ${esc(t.note||'')}</div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><span class="status-pill">${esc(t.status==='done'?'انجام‌شده':'در انتظار')}</span>${t.status==='done'?'':`<button class="btn-outline" onclick="setTaskStatus('${id}','done')">تکمیل شد</button>`}</div></div>`).join(''):'<p class="section-help">وظیفه‌ای ثبت نشده است.</p>';
         }
         function saveObligation() {
             const subject=document.getElementById('obl-subject').value.trim();
@@ -1570,12 +1606,12 @@
         function renderObligations() {
             const el=document.getElementById('obligations-list');if(!el)return;
             const rows=Object.entries(allObligations).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
-            el.innerHTML=rows.length?rows.map(([id,o])=>recordCard(o.subject,[`تعهددهنده: ${o.promisor}`,`مسئول اجرا: ${o.assignee||'-'}`,`سررسید: ${o.dueDate||'-'}`,`جزئیات: ${o.note||''}`,`ثبت: ${localDate(o.createdAt)}`],o.status)).join(''):'<p class="section-help">تعهدی ثبت نشده است.</p>';
+            el.innerHTML=rows.length?rows.map(([id,o])=>recordCard(o.subject,[`تعهددهنده: ${o.promisor}`,`مسئول اجرا: ${o.assignee||'-'}`,`سررسید: ${o.dueDate||'-'}`,`جزئیات: ${o.note||''}`],o.status,o.createdAt)).join(''):'<p class="section-help">تعهدی ثبت نشده است.</p>';
         }
         function renderAudit() {
             const el=document.getElementById('audit-list');if(!el)return;
             const rows=Object.entries(allAudit).sort((a,b)=>(b[1].timestamp||0)-(a[1].timestamp||0)).slice(0,100);
-            el.innerHTML=rows.length?rows.map(([id,a])=>recordCard(a.action,[`کاربر: ${a.actorEmail||a.actorUid||'-'}`,`زمان: ${localDate(a.timestamp)}`,`جزئیات: ${JSON.stringify(a.details||{})}`])).join(''):'<p class="section-help">هنوز رویدادی ثبت نشده است.</p>';
+            el.innerHTML=rows.length?rows.map(([id,a])=>recordCard(a.action,[`کاربر: ${a.actorEmail||a.actorUid||'-'}`,`جزئیات: ${JSON.stringify(a.details||{})}`],null,a.timestamp)).join(''):'<p class="section-help">هنوز رویدادی ثبت نشده است.</p>';
         }
 
 
@@ -1652,7 +1688,7 @@
             const grid=document.getElementById('doc-grid');if(!grid)return;
             grid.innerHTML=DOC_DEFAULTS.map(([key,title,desc],i)=>{
                 const d=currentDocs[key]||{};const preview=d.data?`<img src="${d.data}" alt="${esc(d.title||title)}">`:`<span class="plus">＋</span><span>افزودن عکس</span>`;
-                return `<div class="doc-slot"><input type="text" id="doc-title-${key}" value="${esc(d.title||title)}" aria-label="عنوان مدرک ${i+1}"><textarea id="doc-desc-${key}" placeholder="توضیح مدرک">${esc(d.description||desc)}</textarea><button class="doc-add" type="button" onclick="document.getElementById('doc-file-${key}').click()">${preview}</button><input id="doc-file-${key}" type="file" accept="image/*" capture="environment" hidden onchange="handleDocumentImage('${key}',this)"><div class="doc-actions"><button class="btn-outline" onclick="document.getElementById('doc-file-${key}').click()">تعویض عکس</button><button class="btn-outline" onclick="saveDocumentMeta('${key}')">ذخیره توضیح</button><button class="btn-outline" onclick="removeDocumentImage('${key}')">حذف عکس</button></div></div>`;
+                return `<div class="doc-slot">${d.updatedAt?`<div class="doc-slot-date">تاریخ و ساعت آخرین تغییر: ${esc(localDate(d.updatedAt))}</div>`:`<div class="doc-slot-date">تاریخ و ساعت: هنوز ثبت نشده</div>`}<input type="text" id="doc-title-${key}" value="${esc(d.title||title)}" aria-label="عنوان مدرک ${i+1}"><textarea id="doc-desc-${key}" placeholder="توضیح مدرک">${esc(d.description||desc)}</textarea><button class="doc-add" type="button" onclick="document.getElementById('doc-file-${key}').click()">${preview}</button><input id="doc-file-${key}" type="file" accept="image/*" capture="environment" hidden onchange="handleDocumentImage('${key}',this)"><div class="doc-actions"><button class="btn-outline" onclick="document.getElementById('doc-file-${key}').click()">تعویض عکس</button><button class="btn-outline" onclick="saveDocumentMeta('${key}')">ذخیره توضیح</button><button class="btn-outline" onclick="removeDocumentImage('${key}')">حذف عکس</button></div></div>`;
             }).join('');updateDocumentProgress();
         }
         function updateDocumentProgress(){const count=Object.values(currentDocs).filter(x=>x&&x.data).length;const el=document.getElementById('doc-progress');if(el)el.innerText=fmt(count)+' از ۸ مدرک ثبت شده';}
@@ -1662,10 +1698,10 @@
         async function handleDocumentImage(key,input){
             const id=getDocClientId();if(!id){input.value='';return;}const file=input.files&&input.files[0];if(!file)return;
             if(!file.type.startsWith('image/')){showAlert('فایل نامعتبر','لطفاً عکس انتخاب کنید.');return;}
-            try{const data=await compressImage(file);const title=document.getElementById('doc-title-'+key).value.trim()||'مدرک';const description=document.getElementById('doc-desc-'+key).value.trim();const record={title,description,data,updatedAt:Date.now(),updatedBy:auth.currentUser.uid};await agencyRef.child('documents/'+id+'/'+key).set(record);currentDocs[key]=record;renderDocumentSlots();auditEvent('افزودن یا تغییر مدرک',{clientId:id,document:key});showAlert('موفق','عکس مدرک ذخیره شد.');}catch(e){showAlert('خطا','ذخیره عکس انجام نشد: '+e.message);}finally{input.value='';}
+            try{const data=await compressImage(file);const title=document.getElementById('doc-title-'+key).value.trim()||'مدرک';const description=document.getElementById('doc-desc-'+key).value.trim();const now=Date.now();const previous=currentDocs[key]||{};const record={...previous,title,description,data,createdAt:previous.createdAt||now,updatedAt:now,updatedBy:auth.currentUser.uid};await agencyRef.child('documents/'+id+'/'+key).set(record);currentDocs[key]=record;renderDocumentSlots();auditEvent('افزودن یا تغییر مدرک',{clientId:id,document:key});showAlert('موفق','عکس مدرک ذخیره شد.');}catch(e){showAlert('خطا','ذخیره عکس انجام نشد: '+e.message);}finally{input.value='';}
         }
         async function loadDocumentSet(){const id=getDocClientId();if(!id)return;try{const snap=await agencyRef.child('documents/'+id).once('value');currentDocs=snap.val()||{};renderDocumentSlots();showAlert('مدارک بارگذاری شد','مدارک ثبت‌شده این مشتری نمایش داده شد.');}catch(e){showAlert('خطا','بارگذاری مدارک ناموفق بود: '+e.message);}}
-        async function saveDocumentMeta(key){const id=getDocClientId();if(!id)return;const title=document.getElementById('doc-title-'+key).value.trim()||'مدرک';const description=document.getElementById('doc-desc-'+key).value.trim();const old=currentDocs[key]||{};const record={...old,title,description,updatedAt:Date.now(),updatedBy:auth.currentUser.uid};try{await agencyRef.child('documents/'+id+'/'+key).update(record);currentDocs[key]=record;auditEvent('ویرایش توضیح مدرک',{clientId:id,document:key});showAlert('ذخیره شد','عنوان و توضیح مدرک ذخیره شد.');}catch(e){showAlert('خطا','ذخیره توضیح ناموفق بود: '+e.message);}}
+        async function saveDocumentMeta(key){const id=getDocClientId();if(!id)return;const title=document.getElementById('doc-title-'+key).value.trim()||'مدرک';const description=document.getElementById('doc-desc-'+key).value.trim();const old=currentDocs[key]||{};const now=Date.now();const record={...old,title,description,createdAt:old.createdAt||now,updatedAt:now,updatedBy:auth.currentUser.uid};try{await agencyRef.child('documents/'+id+'/'+key).update(record);currentDocs[key]=record;auditEvent('ویرایش توضیح مدرک',{clientId:id,document:key});showAlert('ذخیره شد','عنوان و توضیح مدرک ذخیره شد.');}catch(e){showAlert('خطا','ذخیره توضیح ناموفق بود: '+e.message);}}
         async function removeDocumentImage(key){const id=getDocClientId();if(!id)return;if(!currentDocs[key])return;if(!confirm('عکس این مدرک حذف شود؟'))return;try{await agencyRef.child('documents/'+id+'/'+key).remove();delete currentDocs[key];renderDocumentSlots();auditEvent('حذف مدرک',{clientId:id,document:key});}catch(e){showAlert('خطا','حذف عکس انجام نشد: '+e.message);}}
         function exportDocumentsPDF(){
             const id=getDocClientId();if(!id)return;const docs=DOC_DEFAULTS.map(([key,title])=>({key,...(currentDocs[key]||{}),fallback:title})).filter(d=>d.data);
