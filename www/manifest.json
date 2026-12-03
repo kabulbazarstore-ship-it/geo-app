@@ -1,0 +1,20 @@
+{
+  "name": "Travel Office Pro",
+  "short_name": "Travel Pro",
+  "description": "سیستم مدیریت شرکت سیاحتی و تحصیلی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
